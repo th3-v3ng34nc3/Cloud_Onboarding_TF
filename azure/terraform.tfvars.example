@@ -13,3 +13,6 @@ aws_prefix = "azuredev"
 
 # Tag Configuration
 tag_value = "azuredev"
+
+# Azure regions to scan (update with your regions)
+region = ["eastus", "eastus2"]

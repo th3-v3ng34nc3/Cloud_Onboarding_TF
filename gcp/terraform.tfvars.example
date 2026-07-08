@@ -16,3 +16,6 @@ cspm_token = "user-token"
 label_name = "gcpdev" #changeme
 aws_prefix = "gcpdev" #changeme
 tag_value  = "gcpadity" #changeme
+
+# GCP regions to scan (update with your regions)
+region = ["us-central1", "us-east1"]

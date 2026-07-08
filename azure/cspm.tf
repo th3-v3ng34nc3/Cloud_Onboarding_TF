@@ -63,6 +63,7 @@ resource "terracurl_request" "onboard_subscription" {
     key_value       = azuread_application_password.secret.value
     subscription_id = each.key
     directory_id    = data.azurerm_client_config.current.tenant_id
+    region          = var.region
     label           = jsondecode(terracurl_request.create_label.response).id
     tag             = jsondecode(terracurl_request.create_tag.response).id
     scan_asset_type = var.scan_asset_type

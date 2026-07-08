@@ -59,9 +59,10 @@ resource "terracurl_request" "onboard_gcp_project" {
   request_body = jsonencode({
     project_id      = each.key
     # FIX: Changed 'service_account' to 'client_email' to resolve the 400 error.
-    client_email    = google_service_account.service_account.email 
+    client_email    = google_service_account.service_account.email
     # Terraform handles the base64 decoding of the key automatically here
     private_key     = base64decode(google_service_account_key.default.private_key)
+    region          = var.region
     label           = jsondecode(terracurl_request.create_label.response).id
     tag             = jsondecode(terracurl_request.create_tag.response).id
     scan_asset_type = var.scan_asset_type

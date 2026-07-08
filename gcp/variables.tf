@@ -52,3 +52,9 @@ variable "scan_asset_type" {
   description = "Asset type to scan (e.g., GCA or AI/ML)"
   default     = "GCA"
 }
+
+variable "region" {
+  type        = list(string)
+  description = "GCP regions to scan (e.g., [\"us-central1\", \"us-east1\"])"
+  default     = ["us-central1"]
+}

@@ -46,3 +46,9 @@ variable "scan_asset_type" {
   description = "Asset type to scan (e.g., GCA or AI/ML)"
   default     = "GCA"
 }
+
+variable "region" {
+  type        = list(string)
+  description = "Azure regions to scan (e.g., [\"eastus\", \"eastus2\"])"
+  default     = ["eastus"]
+}
